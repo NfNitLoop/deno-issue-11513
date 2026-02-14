@@ -3,4 +3,10 @@ A reproduction of this bug:
 
 To run:
 
+1. Run the web server in one terminal:
+
+    mise run-actix
+
+2. Run tests in another:
+
     mise test

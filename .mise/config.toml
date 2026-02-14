@@ -10,23 +10,20 @@ rust = "1.93.1"
 [tasks.build]
 depends = [
   "build-actix",
-  "check",
 ]
 
 [tasks.check]
-run = "deno check"
+run = "deno check test.ts"
 
 [tasks.build-actix]
 dir = "actix-example"
 run = "cargo build"
 
 [tasks.test]
-depends = "build"
-run = "echo TODO"
+depends = "check"
+run = "deno test -N"
 
 [tasks.run-actix]
 dir = "actix-example"
 run = "cargo run"
 
-[tasks.run-deno]
-run = "deno run -N test.ts"

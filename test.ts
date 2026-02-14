@@ -1,3 +1,4 @@
+import { assertRejects } from "jsr:@std/assert@1.0.18";
 const port = 9999;
 
 const brokenURL = `http://127.0.0.1:${port}/`;
@@ -25,28 +26,29 @@ async function put(url: string) {
   }
 }
 
-// These work fine:
-await get();
-await get();
-await get();
-await get();
-await get();
-await get();
+Deno.test("properly attribute HTTP error", async (t) => {
+  await t.step("Initial requests work fine", async () => {
+    await get();
+    await get();
+    await get();
+    await get();
+    await get();
+    await get();
+  });
 
-// This causes the keepalive connection to error, but in such a way that this
-// call to Deno's fetch() still succeeds
-await put(brokenURL);
-console.log("Put finished");
+  // This causes the keepalive connection to error, but in such a way that this
+  // call to Deno's fetch() still succeeds
+  await t.step(
+    "This should throw an error because the connection is aborted.",
+    async () => {
+      await assertRejects(async () => await put(brokenURL));
+    },
+  );
 
-// This tries to reuse the keepalive connection that has been closed and dies.
-// IMO, this is a bug. As with a connection pool, it's best to make sure the
-// existing connection is still valid before trying to reuse it.
-console.log("Starting final get()");
-await get();
-// try {
-//   await get();
-// } catch (cause) {
-//   // Note the stack trace is misattributed to put(brokenURL), though
-//   // the error was not thrown from there.
-//   throw new Error("caught here", { cause });
-// }
+  // This tries to reuse the keepalive connection that has been closed and dies.
+  // IMO, this is a bug. As with a connection pool, it's best to make sure the
+  // existing connection is still valid before trying to reuse it.
+  await t.step("Should succeed like the other GET requests", async () => {
+    await get();
+  });
+});
