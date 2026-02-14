@@ -3,8 +3,8 @@ lockfile = true
 locked = true
 
 [tools]
-# deno = "2.6.6"
-deno = "2.2"
+deno = "2.6.6" # Still present here.
+# deno = "2.2" # First reported at this version.
 rust = "1.93.1"
 
 [tasks.build]
@@ -21,7 +21,10 @@ run = "cargo build"
 
 [tasks.test]
 depends = "check"
-run = "deno test -N"
+run = [
+  "deno --version",
+  "deno test -N",
+]
 
 [tasks.run-actix]
 dir = "actix-example"
