@@ -1,0 +1,12 @@
+[[tools.deno]]
+version = "2.2.15"
+backend = "core:deno"
+"platforms.linux-arm64" = { checksum = "sha256:f6f917f63a7e5be476c4221b224ea9094ee5eed30f3b2949fda24dfb15d9dc7f", url = "https://dl.deno.land/release/v2.2.15/deno-aarch64-unknown-linux-gnu.zip"}
+"platforms.linux-x64" = { checksum = "sha256:70bad6284689e7d20e9dc8fa4feab92b895396ba2bb3faf848e9078b2d75db14", url = "https://dl.deno.land/release/v2.2.15/deno-x86_64-unknown-linux-gnu.zip"}
+"platforms.macos-arm64" = { checksum = "sha256:b1616f8750fe5b92a861d10d0345a35bdcf03b24f2bf9cb0a3ab84f3336b9120", url = "https://dl.deno.land/release/v2.2.15/deno-aarch64-apple-darwin.zip"}
+"platforms.macos-x64" = { checksum = "sha256:9f0d80f96a15739d812b937f48e35b1f296117bb0f55b192d334159c0d64431f", url = "https://dl.deno.land/release/v2.2.15/deno-x86_64-apple-darwin.zip"}
+"platforms.windows-x64" = { checksum = "sha256:Algorithm", url = "https://dl.deno.land/release/v2.2.15/deno-x86_64-pc-windows-msvc.zip"}
+
+[[tools.rust]]
+version = "1.93.1"
+backend = "core:rust"
